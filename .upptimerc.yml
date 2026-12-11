@@ -1,31 +1,36 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
 
+owner: urara27
+repo: masshub-alpha-status
+
+# 見張る項目（Webサイト／ログイン／データ／通知）。5 分ごとに呼び、200 以外なら止まっているとみなす
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  - name: Webサイト
+    url: https://masshub-alpha.vercel.app/login
+  - name: ログイン
+    url: https://masshub-alpha.vercel.app/api/health/auth
+  - name: データ
+    url: https://masshub-alpha.vercel.app/api/health/db
+  # 通知：見張り方（ヘルスチェックの窓口）がまだない。作るかどうかは決めていない（README の「決めること」）
+  # - name: 通知
+  #   url: https://masshub-alpha.vercel.app/api/health/push
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  # GitHub Pages の URL（独自ドメインを使うなら cname）
+  baseUrl: /masshub-alpha-status
+  name: Mass Hub の稼働状況
+  introTitle: Mass Hub の稼働状況
+  introMessage: >-
+    Mass Hub が動いているかを 5 分ごとに確かめています。止まっているあいだの手順は、下の「障害中の手順」を見てください。
   navbar:
-    - title: Status
-      href: /
-    - title: GitHub
-      href: https://github.com/$OWNER/$REPO
+    - title: 障害中の手順
+      href: https://github.com/urara27/masshub-alpha-status/blob/master/alternatives.md
 
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
+i18n:
+  up: 稼働中
+  down: 停止中
+  degraded: 遅延
+  # ほかの文言は Upptime の初期値（英語）のまま。必要なら足す
+
+# 止まったことを検知すると Issue を自動で作る（経過は Issue に書き込む）
+assignees:
+  - urara27
