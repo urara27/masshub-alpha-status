@@ -1,7 +1,7 @@
 url: https://masshub-alpha.vercel.app/api/health/db
 status: up
 code: 200
-responseTime: 372
-lastUpdated: 2026-12-13T09:52:02.187Z
+responseTime: 231
+lastUpdated: 2026-12-14T10:20:59.508Z
 startTime: 2026-12-11T08:21:48.240Z
 generator: Upptime <https://github.com/upptime/upptime>
